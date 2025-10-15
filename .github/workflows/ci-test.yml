@@ -1,0 +1,48 @@
+name: CI/CD HTML Test
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    # نحذف إعداد Node لأن المشروع HTML فقط
+    # - name: Setup Node.js
+    #   uses: actions/setup-node@v3
+    #   with:
+    #     node-version: '20'
+
+    # نحذف تثبيت مكتبات npm
+    # - name: Install Dependencies
+    #   run: npm install
+
+    - name: Run HTML/CSS/JS File Checks
+      run: |
+        echo "🔍 Checking HTML, CSS, and JS files..."
+        if [ -f index.html ]; then
+          echo "✅ index.html exists"
+        else
+          echo "❌ index.html missing"
+          exit 1
+        fi
+
+        if [ -f style.css ]; then
+          echo "✅ style.css exists"
+        else
+          echo "❌ style.css missing"
+          exit 1
+        fi
+
+        if [ -f script.js ]; then
+          echo "✅ script.js exists"
+        else
+          echo "❌ script.js missing"
+          exit 1
+        fi
